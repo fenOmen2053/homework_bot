@@ -1,0 +1,26 @@
+STUDENT: Sasha (age 15, level B1-B1+)
+LANGUAGE OF INSTRUCTIONS: English
+WHAT THIS EXAMPLE SHOWS: a pure grammar drill for a lesson on reported speech. 20 sentences in direct speech (statements, yes/no questions, wh-questions, negatives, different tenses, different speakers) that the student rewrites in reported speech. The original file has no instruction line; the task was to transform each sentence into reported speech. Sentences are short, natural and mix every pattern from the lesson.
+
+--- HOMEWORK START ---
+1. "Do you live in this neighborhood?" she asked me.
+2. "I don't have enough time today," he said.
+3. "Why are you crying?" the teacher asked the boy.
+4. "We will not come tomorrow," they told us.
+5. "Did you finish the homework?" my friend asked.
+6. "I can't open the window," Alisa said.
+7. "Where is the nearest bus stop?" he asked.
+8. "I am not feeling well," she said.
+9. "Have you seen my keys?" he asked me.
+10. "We aren't working this weekend," my friends said.
+11. "When will you call me?" she asked him.
+12. "I didn't watch the film yesterday," he said.
+13. "Can you help me with this task?" the student asked.
+14. "I haven't eaten anything today," she said.
+15. "Why didn't you come to the meeting?" they asked me.
+16. "I won't change my decision," he told us.
+17. "Is your brother studying abroad?" Bob asked.
+18. "We don't know the answer," the group said.
+19. "How long have you lived here?" he asked her.
+20. "I am not going to join the team," she said.
+--- HOMEWORK END ---

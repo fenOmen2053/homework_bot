@@ -1,0 +1,66 @@
+STUDENT: Nastya (age 11, level A1-A2)
+LANGUAGE OF INSTRUCTIONS: Russian
+WHAT THIS EXAMPLE SHOWS: pronunciation recording task (read words aloud, minimal pairs from the lesson), a vocabulary list for dictation (English - Russian, taken straight from the lesson notes), translation Russian -> English grouped by grammar topic (Present Simple, Present Continuous), and a short block practising this/that/these/those. "Дни недели" and "Месяца" are references to separate materials.
+
+--- HOMEWORK START ---
+Записать мне голосовое сообщение, где ты читаешь эти слова:
+Rat, thin, think, roll, rest, book, root
+
+Слова на диктант:
+A book - книга
+A copybook - тетрадь
+A pen - ручка
+A pencil - карандаш
+A bottle - бутылка
+To go - идти
+To buy - покупать
+To swim - плавать
+To go shopping - ходить на шоппинг
+To have a lesson - проводить урок/иметь урок
+To do gymnastics - заниматься гимнастикой
+To write - писать
+To dance - танцевать
+To listen to music - слушать музыку
+To wake up - просыпаться
+Дни недели
+Месяца
+To eat - кушать
+To drink - пить
+To sleep - спать
+To run - бегать
+To jump - прыгать
+To talk - говорить
+To sit - сидеть
+To read - читать
+To write - писать
+To cook - готовить
+A cinema - кино
+A theatre - театр
+A cafe - кафе
+A restaurant - ресторан
+
+Перевести предложения:
+Present Simple
+1. Она ходит на шопинг в субботу.
+2. У твоей сестры есть урок в 5 вечера?
+3. Они слушают музыку.
+4. Моя мама и я просыпаемся в 8 утра.
+5. Я не хожу в школу в воскресенье.
+6. Он не занимается гимнастикой.
+
+Present Continuous
+1. Наш кролик бегает.
+2. Моя сестра и я сейчас слушаем музыку.
+3. Ты пишешь?
+4. Моя мама сейчас не готовит.
+5. Моя сестра и я говорим.
+6. Мы не танцуем.
+
+(this/that/these/those practice, no heading)
+1. Это кролики.
+2. То дома.
+3. Это телефон.
+4. То тетради.
+5. Это ноутбук.
+6. Это ручки.
+--- HOMEWORK END ---

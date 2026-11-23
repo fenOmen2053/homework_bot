@@ -1,0 +1,57 @@
+STUDENT: Nastya (age 11, level A1-A2)
+LANGUAGE OF INSTRUCTIONS: Russian
+WHAT THIS EXAMPLE SHOWS: a short homework for a lesson on daily routine and irregular plurals. A vocabulary list to learn (spoken and written, there will be a dictation), a plural-forms list (child - children), and 12 short Russian sentences to translate that practise this/that/these/those with the plural words from the lesson.
+
+--- HOMEWORK START ---
+Учить фразы устно и письменно, будет диктант:
+
+To wake up - Просыпаться
+To get up - Вставать
+To brush teeth - Чистить зубы
+To rinse my face - Умываться
+To take a shower - Принимать душ
+To get dressed - Одеваться
+To have breakfast - Завтракать
+To go to school/work - Идти в школу / на работу
+To start work - Начинать работу
+To have lunch - Обедать
+To finish work - Заканчивать работу
+To come home - Приходить домой
+To cook dinner - Готовить ужин
+To have dinner - Ужинать
+To do homework - Делать домашнее задание
+To watch TV - Смотреть телевизор
+To read a book - Читать книгу
+To go to bed - Ложиться спать
+To fall asleep - Засыпать
+To pack a bag - Собирать сумку
+To brush your hair - Расчесывать волосы
+To celebrate a birthday - праздновать день рождения
+To play mobile games - играть в игры на телефоне
+
+Autumn - осень
+Winter - зима
+Spring - весна
+Summer - лето
+
+A child - children
+A man - men
+A woman - women
+A fish - fish
+A person - people
+A tooth - teeth
+
+Перевести предложения
+1. Это озера.
+2. То горы.
+3. Это дети.
+4. Это дом.
+5. То рыбы.
+6. Это люди.
+7. Это женщина.
+8. Это человек.
+9. Это ферма.
+10. То мужчины.
+11. Это кошки.
+12. Это море.
+--- HOMEWORK END ---

@@ -1,0 +1,9 @@
+STUDENT: Sasha (age 15, level B1-B1+)
+LANGUAGE OF INSTRUCTIONS: English
+WHAT THIS EXAMPLE SHOWS: a writing-only homework. Headings are "TASK 1.", "TASK 2." in capitals. Each task is one or two lines: what to write (introduction, email), to whom, in what style, and which lesson material to use ("using the phrases from the lesson"). Writing tasks come from the functional language of the lesson (introducing yourself, giving advice, making friends). No items to list, the instruction is the task.
+
+--- HOMEWORK START ---
+TASK 1. Write an introduction about yourself (1 page) using the phrases from the lesson
+
+TASK 2. Write an email to Emily (in an email style) and give her advice on how to make friends at her international school
+--- HOMEWORK END ---

@@ -1,0 +1,23 @@
+STUDENT: Sasha (age 15, level B1-B1+)
+LANGUAGE OF INSTRUCTIONS: English
+WHAT THIS EXAMPLE SHOWS: one writing task (an email of about 200 words with a clear purpose and a word count; the tutor sends the email template separately, hence "Use the template I have sent you") plus a translation task Russian -> English for a grammar lesson on conditionals. The task heading names the grammar ("1st, 2nd, 3d Conditionals"). The 14 Russian sentences mix all three conditional types in random order, include questions ("Что бы ты сделал, если..."), and use everyday vocabulary at B1 level.
+
+--- HOMEWORK START ---
+TASK 1. Write an email to Bob. Ask him about his life and tell him that you want to quit judo and take up kickboxing. Use the template I have sent you. About 200 words
+
+TASK 2. Translate sentences (1st, 2nd, 3d Conditionals)
+1. Если бы она взяла зонт, она бы не промокла.
+2. Если ты не поторопишься, ты опоздаешь на автобус.
+3. Что бы ты сделал, если бы знал правду раньше?
+4. Если бы у меня было больше времени, я бы учил французский.
+5. Если завтра будет дождь, я останусь дома.
+6. Мы бы не опоздали, если бы вышли раньше.
+7. Если бы она позвонила мне, я бы помог ей.
+8. Что бы ты купил, если бы выиграл в лотерею?
+9. Если ты мне позвонишь, я отвечу.
+10. Если бы он не опоздал, он бы получил работу.
+11. Если бы я был на твоём месте, я бы не делал этого.
+12. Если бы я учил больше, я бы сдал экзамен.
+13. Если бы она жила ближе, мы бы виделись чаще.
+14. Если она хорошо сдаст экзамен, её родители будут очень рады.
+--- HOMEWORK END ---

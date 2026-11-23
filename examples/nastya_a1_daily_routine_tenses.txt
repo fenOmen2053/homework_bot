@@ -1,0 +1,63 @@
+STUDENT: Nastya (age 11, level A1-A2)
+LANGUAGE OF INSTRUCTIONS: Russian
+WHAT THIS EXAMPLE SHOWS: the same vocabulary list for dictation, now with this/these/that/those, followed by 15 Russian sentences to translate that mix Present Simple (affirmative, negative, question), Present Continuous and Future Simple, always using the daily-routine phrases from the lesson plus time words (утром, вечером, сейчас, завтра) so the intended tense is obvious.
+
+--- HOMEWORK START ---
+Учить фразы устно и письменно, будет диктант:
+
+To wake up - Просыпаться
+To get up - Вставать
+To brush teeth - Чистить зубы
+To rinse my face - Умываться
+To take a shower - Принимать душ
+To get dressed - Одеваться
+To have breakfast - Завтракать
+To go to school/work - Идти в школу / на работу
+To start work - Начинать работу
+To have lunch - Обедать
+To finish work - Заканчивать работу
+To come home - Приходить домой
+To cook dinner - Готовить ужин
+To have dinner - Ужинать
+To do homework - Делать домашнее задание
+To watch TV - Смотреть телевизор
+To read a book - Читать книгу
+To go to bed - Ложиться спать
+To fall asleep - Засыпать
+To pack a bag - Собирать сумку
+To brush your hair - Расчесывать волосы
+To celebrate a birthday - праздновать день рождения
+To play mobile games - играть в игры на телефоне
+
+Autumn - осень
+Winter - зима
+Spring - весна
+Summer - лето
+
+That - those
+This - these
+
+A child - children
+A man - men
+A woman - women
+A fish - fish
+A person - people
+A tooth - teeth
+
+Перевести предложения
+1. Я встаю в семь часов утра.
+2. Я не обедаю днём.
+3. Ты смотришь телевизор вечером?
+4. Она чистит зубы каждый день.
+5. Он не ложится спать ночью.
+6. Я готовлю ужин сейчас.
+7. Она не делает домашнее задание днём.
+8. Ты собираешь сумку прямо сейчас?
+9. Мы всегда празднуем день рождения вечером.
+10. Они не играют в игры на телефоне ночью.
+11. Я закончу работу вечером.
+12. Она не позавтракает завтра.
+13. Ты будешь читать книгу ночью?
+14. Мы пойдём в школу утром.
+15. Он будет расчёсывать волосы днём?
+--- HOMEWORK END ---
