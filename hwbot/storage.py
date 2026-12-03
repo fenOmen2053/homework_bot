@@ -1,7 +1,6 @@
-"""Tiny file-based storage: students.json (editable by hand), history.json, usage.jsonl."""
+"""Student, homework and usage operations shared by local and hosted deployments."""
 from __future__ import annotations
 
-import json
 import os
 import re
 import uuid
@@ -10,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .models import Student, Usage
+from .file_records import FileRecords
 
 DEFAULT_STUDENTS = [
     Student(
@@ -25,39 +25,36 @@ DEFAULT_STUDENTS = [
 ]
 
 
-def _atomic_write(path: Path, text: str) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
-
-
 def slugify(name: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "", name.lower())
     return slug[:20] or "s" + uuid.uuid4().hex[:6]
 
 
+def open_store(data_dir: Path) -> Store:
+    backend = os.getenv("HWBOT_STORAGE", "files").strip().lower()
+    if backend == "files":
+        return Store(data_dir)
+    if backend != "postgres":
+        raise ValueError("HWBOT_STORAGE must be files or postgres.")
+    dsn = os.getenv("DATABASE_URL", "").strip()
+    if not dsn:
+        raise ValueError("Set the private PostgreSQL connection string in DATABASE_URL.")
+    from .postgres_records import PostgresRecords
+    records = PostgresRecords(
+        dsn, Path(os.getenv("HWBOT_IMPORT_FILE", "/run/secrets/homework-import.json")),
+        os.getenv("HWBOT_START_FRESH") == "1", [s.model_dump() for s in DEFAULT_STUDENTS],
+    )
+    return Store(data_dir, records=records)
+
+
 class Store:
-    def __init__(self, data_dir: Path):
-        self.dir = Path(data_dir)
-        self.dir.mkdir(parents=True, exist_ok=True)
-        self.students_path = self.dir / "students.json"
-        self.history_path = self.dir / "history.json"
-        self.usage_path = self.dir / "usage.jsonl"
-        self.prefs_path = self.dir / "prefs.json"
-        if not self.students_path.exists():
-            self._save_students(DEFAULT_STUDENTS)
+    def __init__(self, data_dir: Path, *, records=None):
+        self.records = records if records is not None else FileRecords(data_dir, [s.model_dump() for s in DEFAULT_STUDENTS])
 
     # ------------------------------------------------------------ students
 
-    def _save_students(self, students: list[Student]) -> None:
-        _atomic_write(
-            self.students_path,
-            json.dumps([s.model_dump() for s in students], ensure_ascii=False, indent=2),
-        )
-
     def students(self) -> list[Student]:
-        data = json.loads(self.students_path.read_text(encoding="utf-8"))
-        return [Student.model_validate(d) for d in data]
+        return [Student.model_validate(d) for d in self.records.read("students")]
 
     def get_student(self, student_id: str) -> Student | None:
         return next((s for s in self.students() if s.id == student_id), None)
@@ -68,42 +65,36 @@ class Store:
 
     def upsert_student(self, student: Student) -> bool:
         """Add or update (matched by name). Returns True if it was an update."""
-        students = self.students()
-        for i, s in enumerate(students):
-            if s.name.lower() == student.name.lower():
-                student.id = s.id
-                students[i] = student
-                self._save_students(students)
-                return True
-        taken = {s.id for s in students}
-        sid = slugify(student.name)
-        while sid in taken:
-            sid += uuid.uuid4().hex[:2]
-        student.id = sid
-        students.append(student)
-        self._save_students(students)
-        return False
+        with self.records.edit("students") as students:
+            for i, saved in enumerate(students):
+                if saved["name"].lower() == student.name.lower():
+                    student.id = saved["id"]
+                    students[i] = student.model_dump()
+                    return True
+            taken = {s["id"] for s in students}
+            sid = slugify(student.name)
+            while sid in taken:
+                sid += uuid.uuid4().hex[:2]
+            student.id = sid
+            students.append(student.model_dump())
+            return False
 
     def remove_student(self, name: str) -> bool:
-        students = self.students()
-        kept = [s for s in students if s.name.lower() != name.strip().lower()]
-        if len(kept) == len(students):
-            return False
-        self._save_students(kept)
-        return True
+        with self.records.edit("students") as students:
+            kept = [s for s in students if s["name"].lower() != name.strip().lower()]
+            changed = len(kept) != len(students)
+            students[:] = kept
+            return changed
 
     # ------------------------------------------------------------ history
 
     def _history(self) -> list[dict[str, Any]]:
-        if not self.history_path.exists():
-            return []
-        return json.loads(self.history_path.read_text(encoding="utf-8"))
+        return self.records.read("history")
 
     def save_lesson(self, *, lesson_id: str, student_id: str, mode: str, hw, picture_id: str = "") -> None:
         """Remember what a lesson covered. Called again for the same lesson_id when the
         homework is regenerated, so a lesson is never counted twice."""
-        entries = [e for e in self._history() if e["lesson_id"] != lesson_id]
-        entries.append({
+        lesson = {
             "lesson_id": lesson_id,
             "student_id": student_id,
             "date": datetime.now().strftime("%Y-%m-%d"),
@@ -112,8 +103,10 @@ class Store:
             "vocabulary": hw.lesson_summary.vocabulary,
             "sentences": hw.sentences(),
             "picture_id": picture_id,
-        })
-        _atomic_write(self.history_path, json.dumps(entries, ensure_ascii=False, indent=1))
+        }
+        with self.records.edit("history") as entries:
+            entries[:] = [e for e in entries if e["lesson_id"] != lesson_id]
+            entries.append(lesson)
 
     def recent_lessons(self, student_id: str, n: int = 5) -> list[dict[str, Any]]:
         return [e for e in self._history() if e["student_id"] == student_id][-n:]
@@ -124,17 +117,11 @@ class Store:
     # ------------------------------------------------------------ preferences (model, size)
 
     def prefs(self) -> dict[str, Any]:
-        if not self.prefs_path.exists():
-            return {}
-        try:
-            return json.loads(self.prefs_path.read_text(encoding="utf-8"))
-        except ValueError:
-            return {}
+        return self.records.read("prefs")
 
     def set_pref(self, key: str, value: Any) -> None:
-        prefs = self.prefs()
-        prefs[key] = value
-        _atomic_write(self.prefs_path, json.dumps(prefs, ensure_ascii=False, indent=2))
+        with self.records.edit("prefs") as prefs:
+            prefs[key] = value
 
     # ------------------------------------------------------------ usage
 
@@ -147,12 +134,8 @@ class Store:
             "cache_write": usage.cache_write_tokens,
             "cache_read": usage.cache_read_tokens,
         }
-        with self.usage_path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(line) + "\n")
+        self.records.append_usage(line)
 
     def usage_this_month(self) -> list[dict[str, Any]]:
-        if not self.usage_path.exists():
-            return []
         prefix = datetime.now().strftime("%Y-%m")
-        rows = [json.loads(x) for x in self.usage_path.read_text(encoding="utf-8").splitlines() if x.strip()]
-        return [r for r in rows if r["ts"].startswith(prefix)]
+        return self.records.usage(prefix)

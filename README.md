@@ -1,5 +1,7 @@
 # Homework bot
 
+For 24/7 hosting on Northflank Sandbox with PostgreSQL and a one-time import of existing students and lessons, follow [the deployment guide (Russian)](DEPLOY_RU.md). The setup below runs the bot locally.
+
 A private Telegram bot for an English tutor. You send it the notes of a lesson (PDF, photos of handwriting, or typed text), pick the student and the type of homework, and it sends back homework written in **your** style: a Telegram message, a PDF, a picture to describe, and an answer key for you.
 
 ```
@@ -64,7 +66,7 @@ python run.py
 ```
 Message your bot on Telegram. The first time it answers "private bot" and shows **your Telegram ID**. Put that number into `ALLOWED_USER_IDS` in `.env` (so nobody else can spend your credit), stop the bot with Ctrl+C and start it again. Done.
 
-The bot works only while `run.py` is running on your computer.
+In local mode the bot works while `run.py` is running on your computer.
 
 ## Everyday use
 
@@ -97,11 +99,11 @@ Claude is the only part that costs money. At current prices a homework is about 
 
 ## Good to know
 
-- Lesson notes and your students' first names, ages and levels are sent to Claude's API to write the homework. Everything else (students, history) stays in `data/` on your computer.
+- Lesson notes and student details are sent to Claude's API to write the homework. The bot stores its own records in `data/` locally or in the configured PostgreSQL database when hosted.
 - The bot remembers the last 30 homeworks for the buttons. After a restart, old "New version" buttons ask you to resend the notes.
 - Word/Google docs: export them as PDF first.
 - Pictures come from Unsplash with the photographer's credit printed under them.
-- If the computer sleeps or the terminal closes, the bot stops. For always-on use you can later run it on a small cloud server; ask Claude to help set that up.
+- In local mode, putting the computer to sleep or closing the terminal stops the bot. The hosted service runs independently.
 
 ## Troubleshooting
 

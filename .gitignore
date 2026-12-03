@@ -7,3 +7,4 @@ data/students.json
 data/history.json
 data/usage.jsonl
 data/prefs.json
+homework-import*.json

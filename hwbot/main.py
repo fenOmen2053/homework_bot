@@ -13,7 +13,7 @@ from .app import App
 from .config import load_settings
 from .handlers import AccessMiddleware, router
 from .llm import LLMService
-from .storage import Store
+from .storage import open_store
 from .unsplash import Unsplash
 
 COMMANDS = [
@@ -41,7 +41,7 @@ def build_dispatcher(app: App) -> Dispatcher:
 async def run() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     settings = load_settings()
-    store = Store(settings.data_dir)
+    store = open_store(settings.data_dir)
     unsplash = Unsplash(settings.unsplash_key)
     app = App(settings, store, LLMService(settings), unsplash)
 

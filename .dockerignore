@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!run.py
+!hwbot/
+!hwbot/*.py
+!fonts/
+!fonts/*.ttf
+!examples/
+!examples/*.txt
